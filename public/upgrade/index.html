@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Update Reasoning Quest</title>
+  </head>
+  <body>
+    <p>Opening the latest version of <a href="../">Reasoning Quest</a>…</p>
+    <script>
+      // Keep this entry independent of the app bundle and all browser storage.
+      const home = new URL(location.pathname.endsWith('/upgrade') ? './' : '../', location.href)
+      home.searchParams.set('refresh', Date.now())
+      location.replace(home)
+    </script>
+  </body>
+</html>

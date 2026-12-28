@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.*
+*.local
+
+# Local planning notes and private practice exports
+*Handoff*.md
+private/
+*progress*.json
+*backup*.json

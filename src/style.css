@@ -1,0 +1,148 @@
+:root {
+  font-family: ui-rounded, 'Avenir Next', system-ui, sans-serif;
+  color: #19314a;
+  background: #f5f9f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-image: radial-gradient(#d7e6e1 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  width: min(32rem, 92vw);
+  padding-block: 1.5rem;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 6vw, 1.8rem);
+}
+
+section {
+  padding: clamp(1.2rem, 5vw, 2.5rem);
+  background: white;
+  border: 1px solid #dbe6e6;
+  border-radius: 2rem;
+  box-shadow:
+    0 6px #deebe8,
+    0 18px 40px #19314a0a;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 1rem;
+  padding: 0.35rem 0.9rem;
+  background: #fff1cb;
+  color: #784713;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 7vw, 2.3rem);
+  margin-block: 1rem 1.5rem;
+}
+
+.sequence,
+.choices {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sequence {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.8rem;
+  color: #086459;
+}
+
+.sequence > * {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 22%;
+  border-radius: 1rem;
+  background: #d9f6ef;
+}
+
+.sequence span {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  background: #f6faf9;
+  border: 2px dashed #68a49b;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: white;
+  border: 2px solid #c9d6e1;
+  box-shadow: 0 3px #dfe8ed;
+  padding: 1rem 0.25rem;
+  border-radius: 1rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button svg {
+  width: 1.55rem;
+}
+
+button:focus-visible {
+  outline: 3px solid #4254bf;
+  outline-offset: 3px;
+}
+
+button[aria-pressed='true'] {
+  background: #19314a;
+  border-color: #19314a;
+  color: white;
+  box-shadow: none;
+}
+
+[role='status'] {
+  min-height: 3lh;
+  margin: 1.5rem 0 0;
+  line-height: 1.5;
+  color: #43596e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: transform 120ms;
+  }
+
+  button:active {
+    transform: translateY(3px);
+  }
+}
