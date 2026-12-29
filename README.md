@@ -1,8 +1,10 @@
 # Reasoning Quest
 
-A mobile-friendly reasoning puzzle preview. This first build includes one interactive
-visual warm-up, not a full practice session. It has no backend, analytics, or remote assets.
-It does not collect or save answers yet.
+A three-question warm-up with a visual pattern, a number series and a word group.
+Pick an answer to see the explanation, then choose **Next question** when ready.
+You can change your answer or move on after a miss. **Finish quest** ends the round;
+**Play again** restarts it. Reloading starts over. There is no backend, analytics,
+remote content or saved answer history.
 
 ## Local development
 

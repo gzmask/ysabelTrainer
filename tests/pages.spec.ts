@@ -20,6 +20,46 @@ test('boots from the static build and accepts touch and keyboard input', async (
   expect(errors).toEqual([])
 })
 
+test('a correct answer lets the player advance, finish and replay the quest', async ({ page }) => {
+  await page.goto('./')
+  const next = page.getByRole('button', { name: 'Next question' })
+  await page.getByRole('button', { name: 'Left' }).tap()
+  await expect(next).toBeInViewport({ ratio: 1 })
+  await next.tap()
+
+  await expect(page.getByText('2 of 3')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Which number comes next?' })).toBeFocused()
+  await expect(next).toBeDisabled()
+  await expect(page.locator('[aria-pressed=true]')).toHaveCount(0)
+  await page.getByRole('button', { name: '20' }).press('Enter')
+  await expect(page.getByRole('status')).toContainText('14 + 6 = 20')
+  await next.press('Enter')
+
+  const finish = page.getByRole('button', { name: 'Finish quest' })
+  await expect(finish).toBeDisabled()
+  await page.getByRole('button', { name: 'Harp' }).tap()
+  await expect(page.getByRole('status')).toContainText('instrument')
+  await finish.tap()
+  await expect(page.getByRole('heading', { name: 'Quest complete!' })).toBeVisible()
+  await page.getByRole('button', { name: 'Play again' }).tap()
+  await expect(page.getByRole('heading', { name: 'Which way next?' })).toBeFocused()
+  await expect(next).toBeDisabled()
+  await expect(page.locator('[aria-pressed=true]')).toHaveCount(0)
+})
+
+test('a wrong answer gives an explanation without blocking the next question', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('./')
+  const next = page.getByRole('button', { name: 'Next question' })
+  await expect(next).toBeDisabled()
+  await page.getByRole('button', { name: 'Up' }).tap()
+  await expect(page.getByRole('status')).toContainText('clockwise')
+  await expect(next).toBeInViewport({ ratio: 1 })
+  await next.tap()
+  await expect(page.getByRole('heading', { name: 'Which number comes next?' })).toBeVisible()
+  await expect(page.getByRole('status')).not.toContainText('clockwise')
+})
+
 for (const path of ['upgrade', 'upgrade/']) {
   test(`${path} loads a fresh app without touching stored data`, async ({ page, baseURL }) => {
     await page.goto('./')
