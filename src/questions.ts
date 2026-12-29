@@ -1,29 +1,34 @@
-export const questions = [
-  {
-    lab: 'Pattern lab',
-    prompt: 'Which way next?',
-    clues: ['Up', 'Right', 'Down'],
-    choices: ['Right', 'Up', 'Left', 'Down'],
-    correct: 'Left',
-    instruction: 'Pick the arrow that keeps the pattern going.',
-    explanation: 'Each arrow makes a quarter turn clockwise. After down comes left.',
-  },
-  {
-    lab: 'Number lab',
-    prompt: 'Which number comes next?',
-    clues: ['2', '5', '9', '14'],
-    choices: ['18', '19', '21', '20'],
-    correct: '20',
-    instruction: 'Look at the jumps between numbers.',
-    explanation: 'The jumps grow by one: +3, +4, +5, then +6. So 14 + 6 = 20.',
-  },
-  {
-    lab: 'Word lab',
-    prompt: 'Which word belongs?',
-    clues: ['Violin', 'Flute', 'Drum'],
-    choices: ['Stage', 'Harp', 'Song', 'Band'],
-    correct: 'Harp',
-    instruction: 'Which choice belongs in the same group as all three words?',
-    explanation: 'A harp is a musical instrument, just like a violin, a flute and a drum.',
-  },
-] as const
+import { random, categories, type Category, type Question } from './model'
+import { wordItem } from './verbal'
+import { numberItem } from './numbers'
+import { visualItem } from './geometry'
+
+export function generate(category: Category, difficulty: number, seed: number): Question {
+  const r = random(seed)
+  const domain = Math.floor(categories.indexOf(category) / 3)
+  const item =
+    domain === 0
+      ? wordItem(category, difficulty, seed)
+      : domain === 1
+        ? numberItem(category, difficulty, r)
+        : visualItem(category, difficulty, r)
+  const choices = r.shuffle(item.choices)
+  return {
+    ...item,
+    choices,
+    correct: choices.indexOf(item.choices[0]),
+    category,
+    difficulty,
+    seed,
+    generatorVersion: 1,
+    id: `${category}:1:${difficulty}:${seed}`,
+  }
+}
+
+// Choice order, seed and level are not part of what the player recognizes.
+export function fingerprint(q: Question) {
+  const clues =
+    q.category === 'figure-classification' ? q.clues.map((c) => JSON.stringify(c)).sort() : q.clues
+  const punches = q.punches?.slice().sort((a, b) => a - b)
+  return JSON.stringify([q.category, clues, q.folds, punches])
+}

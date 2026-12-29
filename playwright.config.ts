@@ -7,6 +7,7 @@ const sites = [
 
 export default defineConfig({
   testDir: 'tests',
+  testMatch: '**/*.spec.ts',
   use: { browserName: 'chromium', hasTouch: true },
   projects: sites.map(({ name, port, path, viewport }) => ({
     name,
