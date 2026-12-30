@@ -15,6 +15,7 @@ import {
 } from './practice'
 import { useProgress } from './storage'
 import { Parent } from './parent'
+import { History } from './history'
 import { TileView, Puzzle } from './tiles'
 import robot from './robot.svg'
 import './style.css'
@@ -25,7 +26,7 @@ if (url.searchParams.has('refresh')) {
   history.replaceState(history.state, '', url)
 }
 
-type Screen = 'home' | 'practice' | 'play' | 'done' | 'parent'
+type Screen = 'home' | 'practice' | 'play' | 'done' | 'parent' | 'history'
 type Launch = (mode: Session['mode'], target: Session['target']) => void
 const initialScreen = (p: Progress): Screen =>
   current(p) ? 'play' : p.sessions.at(-1)?.status === 'finished' ? 'done' : 'home'
@@ -89,14 +90,16 @@ function Home({ p, launch, go }: { p: Progress; launch: Launch; go: (screen: Scr
         })}
       </div>
       <div className="row">
-        <button className="quiet" disabled={!review} onClick={() => launch('review', 'mixed')}>
+        <button
+          className="quiet"
+          onClick={() => (review ? launch('review', 'mixed') : go('history'))}
+        >
           Review {review ? `(${review})` : ''}
         </button>
         <button className="quiet" onClick={() => go('parent')}>
           Parent view
         </button>
       </div>
-      {review === 0 && <small className="muted">Skills to revisit will appear in Review.</small>}
     </>
   )
 }
@@ -289,6 +292,9 @@ function App() {
       )}
       {screen === 'home' && <Home p={p} launch={launch} go={go} />}
       {screen === 'practice' && <Practice p={p} launch={launch} />}
+      {screen === 'history' && (
+        <History p={p} onStart={() => (current(p) ? go('play') : launch('daily', 'mixed'))} />
+      )}
       {screen === 'play' && s && <Play session={s} send={send} />}
       {screen === 'done' && s && (
         <section className="complete">

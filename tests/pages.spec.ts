@@ -41,6 +41,53 @@ test('daily quest, hint, retry, resume, finish and replay on a small screen', as
   expect(errors).toEqual([])
 })
 
+test('Review opens before the first answer and does not spoil a paused puzzle', async ({
+  page,
+}) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await page.goto('./')
+  await expect(button('Review')).toBeEnabled()
+  await button('Review').press('Enter')
+  await expect(page.getByText(/No answers yet/)).toBeVisible()
+  await button("Today's Quest").tap()
+  await button('Pause').tap()
+  await button('Review').tap()
+  await expect(page.getByText(/No answers yet/)).toBeVisible()
+  await button('Continue quest').tap()
+  await expect(button('Next question')).toBeDisabled()
+})
+
+test('Review shows past answers without changing progress when all nine skills are caught up', async ({
+  page,
+}) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const stored = () => page.evaluate(() => localStorage.getItem('reasoning-quest:progress')!)
+  await page.goto('./')
+  for (let round = 0; round < 2; round++) {
+    await button("Today's Quest").tap()
+    for (let n = 1; n <= 5; n++) {
+      const q = JSON.parse(await stored())
+        .sessions.at(-1)
+        .attempts.at(-1).question
+      await page.locator('.choices button').nth(q.correct).tap()
+      await button(n === 5 ? 'Finish quest' : 'Next question').tap()
+    }
+    await button('Done for today').tap()
+  }
+  await expect(page.getByText('3 of 3 skills explored')).toHaveCount(3)
+  const snapshot = await stored()
+  const attempts = JSON.parse(snapshot).sessions.at(-1).attempts
+  await expect(button('Review')).toBeEnabled()
+  await button('Review').tap()
+  await expect(page.getByText(attempts.at(-1).question.explanation)).toBeVisible()
+  await button('Older puzzle').tap()
+  await expect(page.getByText(attempts.at(-2).question.explanation)).toBeVisible()
+  await button('Newer puzzle').tap()
+  await expect(page.getByText(attempts.at(-1).question.explanation)).toBeVisible()
+  await button('Home').tap()
+  expect(await stored()).toBe(snapshot)
+})
+
 test('all nine free-practice categories open; wrong answers allow progress and review', async ({
   page,
 }) => {

@@ -249,6 +249,19 @@ input:focus-visible {
 .game .primary {
   scroll-margin-bottom: 1rem;
 }
+.past-answers {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.past-answers > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.past-answers .tile {
+  margin: 0.3rem auto 0;
+}
 .rail {
   display: flex;
   gap: 5px;

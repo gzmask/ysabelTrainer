@@ -14,8 +14,10 @@ prediction of admission.
   miss or advance with **Next question**. **Unfold one step** shows reflected holes.
 - **Pause** returns home. The most recent unfinished set resumes on reload. Starting a
   different set asks before retiring an unfinished one and keeps previous answers.
-- **Review** offers new examples of missed skills and a later-day follow-up. Each skill
-  starts at band 2 of 5. After five unassisted first tries at that band, recent
+- **Review** offers new examples of missed skills and a later-day follow-up. When
+  nothing is due, it shows past answers and explanations, newest first. Looking
+  back does not change your progress or interrupt a paused set.
+- Each skill starts at band 2 of 5. After five unassisted first tries at that band, recent
   accuracy of at least 80% moves up one band; below 50% moves down one. Correcting an
   answer does not erase a miss. XP is cosmetic; speed never affects difficulty.
 
